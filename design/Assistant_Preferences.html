@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assistant Preferences — Evento.ai</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1cc3f05d5efe9bf2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#712AE2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8A4CFC',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#943700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BC4800',
+        'light-on-tertiary-container': '#FFEDE6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E2ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B4C5FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#D2BBFF',
+        'dark-on-secondary': '#3F008E',
+        'dark-secondary-container': '#6001D1',
+        'dark-on-secondary-container': '#C9AEFF',
+        'dark-tertiary': '#FFB596',
+        'dark-on-tertiary': '#581E00',
+        'dark-tertiary-container': '#BC4800',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B0C10',
+        'dark-on-background': '#F4F5FA',
+        'dark-surface': '#0B0C10',
+        'dark-surface-dim': '#0B0C10',
+        'dark-surface-bright': '#262934',
+        'dark-surface-container-lowest': '#08090C',
+        'dark-surface-container-low': '#12141B',
+        'dark-surface-container': '#161821',
+        'dark-surface-container-high': '#1E212C',
+        'dark-surface-container-highest': '#282B38',
+        'dark-on-surface': '#F4F5FA',
+        'dark-surface-variant': '#282B38',
+        'dark-on-surface-variant': '#A6AAB8',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#2B2E3B',
+        'dark-inverse-surface': '#F4F5FA',
+        'dark-inverse-on-surface': '#161821',
+        'dark-inverse-primary': '#0053DB',
+        'dark-voice-teal': '#0D333E',
+        'dark-on-voice-teal': '#FFFFFF',
+        'dark-voice-amber': '#3E1D11',
+        'dark-on-voice-amber': '#FFFFFF',
+        'dark-voice-magenta': '#381344',
+        'dark-on-voice-magenta': '#FFFFFF',
+        'dark-voice-emerald': '#1A3316',
+        'dark-on-voice-emerald': '#FFFFFF',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .glass-row {
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.05) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .glass-teal {
+      background:
+        radial-gradient(120% 90% at 85% 15%, rgba(20, 184, 166, 0.42) 0%, transparent 60%),
+        radial-gradient(100% 80% at 15% 85%, rgba(6, 182, 212, 0.28) 0%, transparent 65%),
+        linear-gradient(145deg, rgba(16, 48, 58, 0.72) 0%, rgba(10, 22, 28, 0.88) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-color: rgba(153, 246, 228, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .glass-magenta {
+      background:
+        radial-gradient(110% 90% at 50% 10%, rgba(217, 70, 239, 0.48) 0%, transparent 60%),
+        radial-gradient(100% 80% at 50% 95%, rgba(168, 85, 247, 0.34) 0%, transparent 65%),
+        linear-gradient(145deg, rgba(54, 16, 66, 0.72) 0%, rgba(24, 10, 32, 0.88) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-color: rgba(240, 171, 252, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .glass-emerald {
+      background:
+        radial-gradient(110% 90% at 80% 15%, rgba(101, 163, 13, 0.46) 0%, transparent 60%),
+        radial-gradient(100% 80% at 20% 90%, rgba(132, 204, 22, 0.30) 0%, transparent 65%),
+        linear-gradient(145deg, rgba(24, 48, 18, 0.72) 0%, rgba(12, 22, 10, 0.88) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-color: rgba(190, 242, 100, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .glass-listen-pill {
+      background: rgba(10, 12, 16, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-dark-surface flex flex-col px-page-margin pt-4 pb-10 gap-6">
+
+    <!-- Top Navigation Bar -->
+    <header class="flex items-center justify-between gap-3">
+      <a href="../evento-settings/Settings.html" aria-label="Back to Settings" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+      </a>
+
+      <h1 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Assistant Preferences</h1>
+
+      <div class="w-10 h-10" aria-hidden="true"></div>
+    </header>
+
+    <!-- Hero Assistant Voice Card -->
+    <section aria-label="Active Assistant Voice">
+      <article data-component-id="card-voice-hero" data-component-type="card" data-component-variant="voice-hero" class="w-full glass-teal rounded-xl bg-dark-voice-teal border border-dark-outline-variant p-5 flex flex-col justify-between gap-8 min-h-[260px]">
+        <header class="flex items-center justify-between gap-3">
+          <span class="font-body text-body-md text-dark-on-voice-teal" data-design-text-token="body-md">Assistant Voice</span>
+          <a href="../select-assistant-voice/SelectAssistantVoice.html" aria-label="Change assistant voice" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container/60 text-dark-on-voice-teal border border-dark-outline-variant hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+          </a>
+        </header>
+
+        <div class="flex flex-col items-center text-center gap-1.5">
+          <h2 class="font-headline text-display-lg-mobile text-dark-on-voice-teal" data-design-text-token="display-lg-mobile">Clara</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Calm &amp; Easygoing</p>
+        </div>
+
+        <footer class="flex items-center justify-center">
+          <button type="button" data-listen-btn="clara" class="listen-pill glass-listen-pill inline-flex items-center gap-2.5 rounded-full bg-dark-surface-container-lowest/85 text-dark-on-voice-teal border border-dark-outline-variant pl-4 pr-1.5 py-1.5 hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="listen-label font-label text-label-md" data-design-text-token="label-md">Listen</span>
+            <span class="w-7 h-7 rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface inline-flex items-center justify-center">
+              <span class="listen-icon material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </span>
+          </button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Assistant Languages Section -->
+    <section class="flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2 px-1">
+        <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Assistant Languages</h2>
+        <a href="../select-assistant-voice/SelectAssistantVoice.html" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="body-sm">
+          Change
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 items-stretch">
+        <!-- Primary Language Card -->
+        <article class="h-full glass-magenta rounded-xl bg-dark-voice-magenta border border-dark-outline-variant p-4 flex flex-col items-center justify-between text-center gap-5">
+          <div class="flex flex-col gap-1 pt-2">
+            <span class="font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">Primary</span>
+            <h3 class="font-headline text-headline-md text-dark-on-voice-magenta" data-design-text-token="headline-md">English</h3>
+          </div>
+
+          <button type="button" data-listen-btn="english" class="listen-pill glass-listen-pill inline-flex items-center gap-2 rounded-full bg-dark-surface-container-lowest/85 text-dark-on-voice-magenta border border-dark-outline-variant pl-3.5 pr-1.5 py-1 hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="listen-label font-label text-label-md" data-design-text-token="label-md">Listen</span>
+            <span class="w-6 h-6 rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface inline-flex items-center justify-center">
+              <span class="listen-icon material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </span>
+          </button>
+        </article>
+
+        <!-- Additional Language Card -->
+        <article class="h-full glass-emerald rounded-xl bg-dark-voice-emerald border border-dark-outline-variant p-4 flex flex-col items-center justify-between text-center gap-5">
+          <div class="flex flex-col gap-1 pt-2">
+            <span class="font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">Additional</span>
+            <h3 class="font-headline text-headline-md text-dark-on-voice-emerald" data-design-text-token="headline-md">Spanish</h3>
+          </div>
+
+          <button type="button" data-listen-btn="spanish" class="listen-pill glass-listen-pill inline-flex items-center gap-2 rounded-full bg-dark-surface-container-lowest/85 text-dark-on-voice-emerald border border-dark-outline-variant pl-3.5 pr-1.5 py-1 hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span class="listen-label font-label text-label-md" data-design-text-token="label-md">Listen</span>
+            <span class="w-6 h-6 rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface inline-flex items-center justify-center">
+              <span class="listen-icon material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Active Event Script Summary -->
+    <section class="flex flex-col gap-2.5">
+      <div class="w-full glass-row rounded-xl bg-dark-surface-container border border-dark-outline-variant p-4 flex items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Maya &amp; Liam • Oct 18</span>
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">RSVP &amp; dietary call script active</span>
+        </div>
+        <span class="rounded-full bg-dark-secondary-container text-dark-on-secondary-container px-3 py-1 font-label text-label-sm shrink-0" data-design-text-token="label-sm">Active</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.listen-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isPlaying = btn.getAttribute('data-playing') === 'true';
+          document.querySelectorAll('.listen-pill').forEach(function (other) {
+            other.setAttribute('data-playing', 'false');
+            other.querySelector('.listen-label').textContent = 'Listen';
+            other.querySelector('.listen-icon').textContent = 'play_arrow';
+          });
+          if (!isPlaying) {
+            btn.setAttribute('data-playing', 'true');
+            btn.querySelector('.listen-label').textContent = 'Playing';
+            btn.querySelector('.listen-icon').textContent = 'stop';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

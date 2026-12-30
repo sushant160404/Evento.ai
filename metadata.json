@@ -1,0 +1,6 @@
+{
+  "name": "Evento.ai",
+  "description": "AI voice assistant for event call management, RSVP outreach, live call monitoring, and speech recognition.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

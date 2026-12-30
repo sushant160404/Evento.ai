@@ -1,0 +1,257 @@
+{
+  "entities": {
+    "PlannerConfig": {
+      "title": "Planner Config",
+      "description": "Per-planner configuration, voice persona, language, notification settings, and custom Gemini call script.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this configuration."
+        },
+        "plannerName": {
+          "type": "string",
+          "description": "Display name of the event planner."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Callback phone number for escalations."
+        },
+        "eventTitle": {
+          "type": "string",
+          "description": "Active event title shown across the dashboard and scripts."
+        },
+        "selectedVoiceId": {
+          "type": "string",
+          "enum": ["clara", "orion", "aria", "nova"],
+          "description": "Selected AI assistant voice persona."
+        },
+        "englishEnabled": {
+          "type": "boolean",
+          "description": "Whether Indian English is enabled."
+        },
+        "hindiEnabled": {
+          "type": "boolean",
+          "description": "Whether Hindi is enabled."
+        },
+        "previewLanguageCode": {
+          "type": "string",
+          "enum": ["en", "hi"],
+          "description": "Currently active preview and live call language code."
+        },
+        "campaignPaused": {
+          "type": "boolean",
+          "description": "Whether outreach campaign automation is paused."
+        },
+        "quietHoursEnabled": {
+          "type": "boolean",
+          "description": "Whether quiet hours are enforced."
+        },
+        "quietHoursWindow": {
+          "type": "string",
+          "description": "Quiet hours time window label."
+        },
+        "autoEscalateEnabled": {
+          "type": "boolean",
+          "description": "Whether urgent guest requests trigger escalation alerts."
+        },
+        "whatsappAlertsEnabled": {
+          "type": "boolean",
+          "description": "Whether WhatsApp RSVP summaries are enabled."
+        },
+        "whatsappDietaryInstant": {
+          "type": "boolean",
+          "description": "Whether instant dietary note alerts are enabled."
+        },
+        "recordingConsentEnabled": {
+          "type": "boolean",
+          "description": "Whether AI greeting includes recording disclosure."
+        },
+        "customScriptPrompt": {
+          "type": "string",
+          "description": "Planner-edited greeting and conversation instructions injected into Gemini."
+        },
+        "venueFacts": {
+          "type": "string",
+          "description": "Planner-edited venue, schedule, dress code, and catering facts."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients write FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp; clients write FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "plannerName",
+        "phoneNumber",
+        "eventTitle",
+        "selectedVoiceId",
+        "englishEnabled",
+        "hindiEnabled",
+        "previewLanguageCode",
+        "campaignPaused",
+        "quietHoursEnabled",
+        "quietHoursWindow",
+        "autoEscalateEnabled",
+        "whatsappAlertsEnabled",
+        "whatsappDietaryInstant",
+        "recordingConsentEnabled",
+        "customScriptPrompt",
+        "venueFacts",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CallLogRecord": {
+      "title": "Guest & Call Log Record",
+      "description": "Persisted guest entry, RSVP status, dietary preference, and latest AI call summary.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this guest record."
+        },
+        "guestName": {
+          "type": "string",
+          "description": "Full name of the invited guest."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Guest phone number (e.g., +91 format)."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short call or RSVP status summary."
+        },
+        "highlightDetail": {
+          "type": "string",
+          "description": "Detail line displayed in the highlight card."
+        },
+        "durationLabel": {
+          "type": "string",
+          "description": "Formatted call duration string (e.g., 0:42)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["CONFIRMED", "LIVE", "PENDING", "ESCALATED", "VOICEMAIL", "DECLINED"],
+          "description": "Current RSVP or call status."
+        },
+        "transcriptQuote": {
+          "type": "string",
+          "description": "Key quote or note from the guest call."
+        },
+        "dietaryNote": {
+          "type": "string",
+          "description": "Optional extracted dietary preference or allergy."
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": ["en", "hi"],
+          "description": "Preferred or spoken language code for this guest."
+        },
+        "partySize": {
+          "type": "integer",
+          "description": "Number of guests attending in this party."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients write FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp; clients write FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "guestName",
+        "phoneNumber",
+        "summary",
+        "highlightDetail",
+        "durationLabel",
+        "status",
+        "transcriptQuote",
+        "languageCode",
+        "partySize",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TranscriptEntry": {
+      "title": "Call Transcript Entry",
+      "description": "Single persisted message inside a guest call transcript.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this transcript entry."
+        },
+        "callId": {
+          "type": "string",
+          "description": "Document ID of the associated guest call log."
+        },
+        "speakerName": {
+          "type": "string",
+          "description": "Display label of the speaker."
+        },
+        "assistant": {
+          "type": "boolean",
+          "description": "True if spoken by the AI assistant."
+        },
+        "host": {
+          "type": "boolean",
+          "description": "True if spoken by the human planner during takeover."
+        },
+        "text": {
+          "type": "string",
+          "description": "Spoken or typed message content."
+        },
+        "routingTag": {
+          "type": "string",
+          "description": "Optional routing outcome badge label."
+        },
+        "sequence": {
+          "type": "integer",
+          "description": "Monotonic message order within a call."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients write FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "callId",
+        "speakerName",
+        "assistant",
+        "host",
+        "text",
+        "sequence",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/PlannerConfig" },
+      "description": "Stores each planner's event profile, voice settings, notification preferences, and editable AI call script."
+    },
+    "/users/{userId}/callLogs/{callId}": {
+      "schema": { "$ref": "#/entities/CallLogRecord" },
+      "description": "Stores each planner's guest directory, RSVP status, dietary preferences, and call summaries."
+    },
+    "/users/{userId}/callTranscripts/{messageId}": {
+      "schema": { "$ref": "#/entities/TranscriptEntry" },
+      "description": "Stores per-call transcript messages owned by the planner."
+    }
+  }
+}

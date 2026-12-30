@@ -1,0 +1,1 @@
+Build Android app for AI Voice Assistant for Event Call Management with real-time speech recognition and automated call routing. refer this figma file for app design You can hotlink images from the html

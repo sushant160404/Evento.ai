@@ -1,0 +1,80 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Core Dark Palette (faithfully reproduced from Stitch design tokens)
+val DarkBackground = Color(0xFF0B0C10)
+val DarkOnBackground = Color(0xFFF4F5FA)
+val DarkSurface = Color(0xFF0B0C10)
+val DarkSurfaceDim = Color(0xFF0B0C10)
+val DarkSurfaceBright = Color(0xFF262934)
+val DarkSurfaceContainerLowest = Color(0xFF08090C)
+val DarkSurfaceContainerLow = Color(0xFF12141B)
+val DarkSurfaceContainer = Color(0xFF161821)
+val DarkSurfaceContainerHigh = Color(0xFF1E212C)
+val DarkSurfaceContainerHighest = Color(0xFF282B38)
+val DarkOnSurface = Color(0xFFF4F5FA)
+val DarkSurfaceVariant = Color(0xFF282B38)
+val DarkOnSurfaceVariant = Color(0xFFA6AAB8)
+val DarkOutline = Color(0xFF8D90A0)
+val DarkOutlineVariant = Color(0xFF2B2E3B)
+val DarkInverseSurface = Color(0xFFF4F5FA)
+val DarkInverseOnSurface = Color(0xFF161821)
+val DarkInversePrimary = Color(0xFF0053DB)
+
+val DarkPrimary = Color(0xFFB4C5FF)
+val DarkOnPrimary = Color(0xFF002A78)
+val DarkPrimaryContainer = Color(0xFF2563EB)
+val DarkOnPrimaryContainer = Color(0xFFEEEFFF)
+
+val DarkSecondary = Color(0xFFD2BBFF)
+val DarkOnSecondary = Color(0xFF3F008E)
+val DarkSecondaryContainer = Color(0xFF6001D1)
+val DarkOnSecondaryContainer = Color(0xFFC9AEFF)
+
+val DarkTertiary = Color(0xFFFFB596)
+val DarkOnTertiary = Color(0xFF581E00)
+val DarkTertiaryContainer = Color(0xFFBC4800)
+val DarkOnTertiaryContainer = Color(0xFFFFEDE6)
+
+val DarkError = Color(0xFFFFB4AB)
+val DarkOnError = Color(0xFF690005)
+val DarkErrorContainer = Color(0xFF93000A)
+val DarkOnErrorContainer = Color(0xFFFFDAD6)
+
+val SuccessGreen = Color(0xFF15803D)
+val WarningAmber = Color(0xFFB45309)
+
+// Voice Persona & Metric Glass Card Tokens
+val VoiceTealBaseTop = Color(0xB810303A)
+val VoiceTealBaseBottom = Color(0xE00A161C)
+val VoiceTealGlowA = Color(0x6B14B8A6)
+val VoiceTealGlowB = Color(0x4706B6D4)
+val VoiceTealBorder = Color(0x4799F6E4)
+
+val VoiceAmberBaseTop = Color(0xB83A180E)
+val VoiceAmberBaseBottom = Color(0xE01A0C08)
+val VoiceAmberGlowA = Color(0x73EA580C)
+val VoiceAmberGlowB = Color(0x4DC2410C)
+val VoiceAmberBorder = Color(0x47FDBA74)
+
+val VoiceMagentaBaseTop = Color(0xB8361042)
+val VoiceMagentaBaseBottom = Color(0xE0180A20)
+val VoiceMagentaGlowA = Color(0x7AD946EF)
+val VoiceMagentaGlowB = Color(0x57A855F7)
+val VoiceMagentaBorder = Color(0x47F0ABFC)
+
+val VoiceEmeraldBaseTop = Color(0xB8183012)
+val VoiceEmeraldBaseBottom = Color(0xE00C160A)
+val VoiceEmeraldGlowA = Color(0x7565A30D)
+val VoiceEmeraldGlowB = Color(0x4D84CC16)
+val VoiceEmeraldBorder = Color(0x47BEF264)
+
+val GlassRowStart = Color(0x1CFFFFFF)
+val GlassRowMid = Color(0x08FFFFFF)
+val GlassRowEnd = Color(0x0FFFFFFF)
+val GlassRowBorder = Color(0x29FFFFFF)
+val GlassHighlightTop = Color(0x38FFFFFF)
+val GlassListenPillBg = Color(0x730A0C10)
+val GlassListenPillBorder = Color(0x2EFFFFFF)
+val StatTileBg = Color(0x6608090C)

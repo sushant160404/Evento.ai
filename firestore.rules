@@ -1,0 +1,190 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidPlannerConfig(data, userId) {
+      return data.userId == userId &&
+             data.plannerName is string && data.plannerName.size() >= 1 && data.plannerName.size() <= 120 &&
+             data.phoneNumber is string && data.phoneNumber.size() >= 1 && data.phoneNumber.size() <= 40 &&
+             data.eventTitle is string && data.eventTitle.size() >= 1 && data.eventTitle.size() <= 160 &&
+             data.selectedVoiceId in ['clara', 'orion', 'aria', 'nova'] &&
+             data.englishEnabled is bool &&
+             data.hindiEnabled is bool &&
+             (data.englishEnabled || data.hindiEnabled) &&
+             data.previewLanguageCode in ['en', 'hi'] &&
+             data.campaignPaused is bool &&
+             data.quietHoursEnabled is bool &&
+             data.quietHoursWindow is string && data.quietHoursWindow.size() >= 1 && data.quietHoursWindow.size() <= 80 &&
+             data.autoEscalateEnabled is bool &&
+             data.whatsappAlertsEnabled is bool &&
+             data.whatsappDietaryInstant is bool &&
+             data.recordingConsentEnabled is bool &&
+             data.customScriptPrompt is string && data.customScriptPrompt.size() <= 2000 &&
+             data.venueFacts is string && data.venueFacts.size() <= 3000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCallLog(data, userId) {
+      return data.userId == userId &&
+             data.guestName is string && data.guestName.size() >= 1 && data.guestName.size() <= 120 &&
+             data.phoneNumber is string && data.phoneNumber.size() >= 3 && data.phoneNumber.size() <= 40 &&
+             data.summary is string && data.summary.size() <= 240 &&
+             data.highlightDetail is string && data.highlightDetail.size() <= 280 &&
+             data.durationLabel is string && data.durationLabel.size() <= 20 &&
+             data.status in ['CONFIRMED', 'LIVE', 'PENDING', 'ESCALATED', 'VOICEMAIL', 'DECLINED'] &&
+             data.transcriptQuote is string && data.transcriptQuote.size() <= 2000 &&
+             (!('dietaryNote' in data) || (data.dietaryNote is string && data.dietaryNote.size() <= 200)) &&
+             data.languageCode in ['en', 'hi'] &&
+             data.partySize is int && data.partySize >= 1 && data.partySize <= 50 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidTranscriptEntry(data, userId) {
+      return data.userId == userId &&
+             data.callId is string && isValidId(data.callId) &&
+             data.speakerName is string && data.speakerName.size() >= 1 && data.speakerName.size() <= 120 &&
+             data.assistant is bool &&
+             data.host is bool &&
+             data.text is string && data.text.size() >= 1 && data.text.size() <= 2000 &&
+             (!('routingTag' in data) || (data.routingTag is string && data.routingTag.size() <= 60)) &&
+             data.sequence is int && data.sequence >= 0 && data.sequence <= 100000 &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    match /users/{userId}/profile/{docId} {
+      allow get: if isOwner(userId) && isValidId(docId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(docId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'plannerName', 'phoneNumber', 'eventTitle',
+                         'selectedVoiceId', 'englishEnabled', 'hindiEnabled',
+                         'previewLanguageCode', 'campaignPaused', 'quietHoursEnabled',
+                         'quietHoursWindow', 'autoEscalateEnabled', 'whatsappAlertsEnabled',
+                         'whatsappDietaryInstant', 'recordingConsentEnabled',
+                         'customScriptPrompt', 'venueFacts', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'plannerName', 'phoneNumber', 'eventTitle',
+                         'selectedVoiceId', 'englishEnabled', 'hindiEnabled',
+                         'previewLanguageCode', 'campaignPaused', 'quietHoursEnabled',
+                         'quietHoursWindow', 'autoEscalateEnabled', 'whatsappAlertsEnabled',
+                         'whatsappDietaryInstant', 'recordingConsentEnabled',
+                         'customScriptPrompt', 'venueFacts', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidPlannerConfig(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(docId) &&
+                       isValidPlannerConfig(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'plannerName', 'phoneNumber', 'eventTitle',
+                         'selectedVoiceId', 'englishEnabled', 'hindiEnabled',
+                         'previewLanguageCode', 'campaignPaused', 'quietHoursEnabled',
+                         'quietHoursWindow', 'autoEscalateEnabled', 'whatsappAlertsEnabled',
+                         'whatsappDietaryInstant', 'recordingConsentEnabled',
+                         'customScriptPrompt', 'venueFacts', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(docId);
+    }
+
+    match /users/{userId}/callLogs/{callId} {
+      allow get: if isOwner(userId) && isValidId(callId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(callId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'guestName', 'phoneNumber', 'summary',
+                         'highlightDetail', 'durationLabel', 'status',
+                         'transcriptQuote', 'languageCode', 'partySize',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'guestName', 'phoneNumber', 'summary',
+                         'highlightDetail', 'durationLabel', 'status',
+                         'transcriptQuote', 'dietaryNote', 'languageCode', 'partySize',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidCallLog(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(callId) &&
+                       isValidCallLog(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'guestName', 'phoneNumber', 'summary',
+                         'highlightDetail', 'durationLabel', 'status',
+                         'transcriptQuote', 'dietaryNote', 'languageCode', 'partySize',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(callId);
+    }
+
+    match /users/{userId}/callTranscripts/{messageId} {
+      allow get: if isOwner(userId) && isValidId(messageId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(messageId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'callId', 'speakerName', 'assistant',
+                         'host', 'text', 'sequence', 'createdAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'callId', 'speakerName', 'assistant',
+                         'host', 'text', 'routingTag', 'sequence', 'createdAt'
+                       ]) &&
+                       isValidTranscriptEntry(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(messageId) &&
+                       isValidTranscriptEntry(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().callId == existing().callId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'speakerName', 'text', 'routingTag'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(messageId);
+    }
+  }
+}
